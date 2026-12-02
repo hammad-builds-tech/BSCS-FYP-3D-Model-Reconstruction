@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- The ONLY permission. No INTERNET (the probe never networks) and no
+         storage permission (logs go to app-private storage). -->
+    <uses-permission android:name="android.permission.CAMERA" />
+
+    <uses-feature android:name="android.hardware.camera" android:required="true" />
+    <uses-feature android:glEsVersion="0x00020000" android:required="true" />
+
+    <!-- Lets the probe read the installed ARCore package version for the log. -->
+    <queries>
+        <package android:name="com.google.ar.core" />
+    </queries>
+
+    <application
+        android:allowBackup="false"
+        android:label="ARCore Probe"
+        android:theme="@android:style/Theme.DeviceDefault.NoActionBar">
+
+        <!-- "optional": the probe never asks Play to install or update ARCore.
+             The preflight confirmed 1.57 is already installed; if the runtime
+             disagrees the probe reports it and stops. -->
+        <meta-data android:name="com.google.ar.core" android:value="optional" />
+
+        <activity
+            android:name=".ProbeActivity"
+            android:exported="true"
+            android:screenOrientation="portrait"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:windowSoftInputMode="adjustPan">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

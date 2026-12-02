@@ -24,3 +24,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "FYP3D"
 include(":app")
+include(":arcore_probe")   // Phase 4B: standalone ARCore probe, isolated from :app
