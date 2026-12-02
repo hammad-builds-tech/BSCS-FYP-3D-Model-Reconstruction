@@ -5,7 +5,31 @@ Date: 28 Nov 2026. Branch `phase-4-android`, base `70ae6b5`. Uncommitted:
 - `+1` line in `android/settings.gradle.kts`;
 - this report.
 
-## Conclusion
+## Update, 2 Dec 2026 -- controlled experiment (milestone 2)
+
+The open items below were tested in a controlled session. Full detail is in
+`PHASE4B_ARCORE_CONTROLLED_EXPERIMENT.md`; the sample-level point analysis is
+in `PHASE4B_POINT_CLOUD_FEASIBILITY.md`. Every figure was re-verified
+independently from the raw logs.
+
+| Item (milestone 1 status) | Milestone 2 result |
+|---|---|
+| Metric accuracy (1 sample) | 48 samples at **nominal** 0.5-2.5 m (no exact tape readings). RAW: MAE 11.5 cm, mean relative error 10.6%; **8.1% when centre confidence >= 128**. Median error lowest at 1-2 m |
+| AUTOMATIC reliability | **Unsafe for mapping.** A 4.75 m sample at 2.0 m; images with medians > 10 m and empty images in the **first 2-8 s** of sessions (a warm-up artefact, also seen in milestone 1) |
+| Raw coverage (0-32%) | **48-83%** confident pixels with a textured target, good light and motion |
+| Loop drift (not measured) | Two walking loops (9.6 m and 7.9 m): **0 tracking losses**; **endpoint residuals 3.4 cm and 5.9 cm**. Not a complete drift measurement: re-placement error is unmeasured |
+| Thermal, 10 min unplugged (not measured) | **SEVERE at 7 min 54 s**, from a warm start (35.7 C). Cool-start behaviour is not established |
+| Point cloud | **Not validated**: no per-pixel depth frames were saved. At sample level, depth + pose agree within 4.8-7.9 cm (confidence >= 128) |
+
+**Updated conclusion:**
+- ARCore pose is strong.
+- Confidence-gated RAW depth is promising at 0.5-2.5 m.
+- AUTOMATIC depth should not be used for mapping.
+- **Phase 5 integration is NO-GO for now.** It needs supervisor approval of
+  the methodology change, a dense depth-capture validation, exact-tape ground
+  truth, and a thermal plan. See PHASE4B_POINT_CLOUD_FEASIBILITY.md.
+
+## Conclusion (milestone 1, 28 Nov 2026)
 
 **ARCore works on the Pixel 7 Pro at runtime, but its metric depth accuracy
 is still not established.**
